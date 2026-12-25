@@ -117,8 +117,8 @@ class MainActivity : Activity() {
         for (mm in listOf(30, 40, 50)) {
             val button = RadioButton(this).apply {
                 id = mm
-                text = "$mm mm"
-                contentDescription = "Etikettlänge $mm Millimeter"
+                text = getString(R.string.length_mm, mm)
+                contentDescription = getString(R.string.length_description, mm)
                 buttonDrawable = null
                 gravity = Gravity.CENTER
                 setBackgroundResource(R.drawable.choice)
@@ -147,7 +147,7 @@ class MainActivity : Activity() {
         label?.let { findViewById<LabelView>(R.id.preview).bitmap = it }
         if (!busy) {
             if (label == null) show(
-                if (singleLine.isChecked) "Der Text ist zu lang für eine Zeile." else "Der Text ist zu lang für dieses Etikett.",
+                if (singleLine.isChecked) getString(R.string.too_long_line) else getString(R.string.too_long),
                 error = true,
             ) else show(null)
         }
@@ -185,12 +185,14 @@ class MainActivity : Activity() {
         setBusy(true)
         worker.execute {
             val failure = try {
-                printer.print(Label.toRaster(bitmap), count) { runOnUiThread { show(it) } }
+                printer.print(Label.toRaster(bitmap), count) { text, args ->
+                    runOnUiThread { show(getString(text, *args)) }
+                }
                 null
             } catch (e: PrinterException) {
-                e.message
+                getString(e.text, *e.args)
             } catch (e: Exception) {
-                "Drucken fehlgeschlagen: ${e.message}"
+                getString(R.string.print_failed, e.message ?: e.javaClass.simpleName)
             }
             runOnUiThread {
                 setBusy(false)
@@ -198,7 +200,7 @@ class MainActivity : Activity() {
                 if (failure == null) {
                     remember(printed)
                     setCopies(1)
-                    show("Gedruckt.")
+                    show(getString(R.string.printed))
                     text.selectAll() // typing now starts the next label
                 } else show(failure, error = true)
             }
@@ -214,13 +216,12 @@ class MainActivity : Activity() {
 
     override fun onRequestPermissionsResult(code: Int, permissions: Array<String>, results: IntArray) {
         if (results.isNotEmpty() && results.all { it == PackageManager.PERMISSION_GRANTED }) print()
-        else show("Ohne die Berechtigung „Geräte in der Nähe“ kann die App nicht drucken. " +
-            "Du kannst sie in den Android-Einstellungen erlauben.", error = true)
+        else show(getString(R.string.permission_needed), error = true)
     }
 
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(code: Int, result: Int, data: Intent?) {
-        if (result == RESULT_OK) print() else show("Bluetooth ist ausgeschaltet.", error = true)
+        if (result == RESULT_OK) print() else show(getString(R.string.bluetooth_off), error = true)
     }
 
     private fun recent(): List<String> {

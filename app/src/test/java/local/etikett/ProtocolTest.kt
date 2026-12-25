@@ -29,6 +29,6 @@ class ProtocolTest {
         assertTrue(Protocol.isDone(b(0xAA)))
         assertTrue(Protocol.isDone("OK".toByteArray()))
         assertFalse(Protocol.isDone(b(0xFF, 0x04)))
-        assertEquals("Keine Etiketten im Drucker.", Protocol.errorReply(b(0xFF, 0x04)))
+        assertEquals(R.string.no_labels, Protocol.errorReply(b(0xFF, 0x04)))
     }
 }

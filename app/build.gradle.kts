@@ -7,8 +7,8 @@ android {
         applicationId = "local.etikett"
         minSdk = 31
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
     // Release signing comes from the environment; without it the release APK stays unsigned.
     val keystore = System.getenv("KEYSTORE_FILE")

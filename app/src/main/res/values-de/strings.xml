@@ -1,0 +1,35 @@
+<resources>
+    <string name="hint">Text eingeben</string>
+    <string name="single_line">Einzeilig</string>
+    <string name="bold">Fett</string>
+    <string name="bold_short">F</string>
+    <string name="recent">Zuletzt gedruckt</string>
+    <string name="fewer">Weniger Kopien</string>
+    <string name="more">Mehr Kopien</string>
+    <string name="print">Drucken</string>
+    <string name="length_mm">%1$d mm</string>
+    <string name="length_description">Etikettlänge %1$d Millimeter</string>
+    <string name="too_long">Der Text ist zu lang für dieses Etikett.</string>
+    <string name="too_long_line">Der Text ist zu lang für eine Zeile.</string>
+    <string name="printed">Gedruckt.</string>
+    <string name="print_failed">Drucken fehlgeschlagen: %1$s</string>
+    <string name="permission_needed">Ohne die Berechtigung „Geräte in der Nähe“ kann die App nicht drucken. Du kannst sie in den Android-Einstellungen erlauben.</string>
+    <string name="bluetooth_off">Bluetooth ist ausgeschaltet.</string>
+    <string name="searching">Drucker wird gesucht …</string>
+    <string name="connecting">Verbinden …</string>
+    <string name="printing">Druckt …</string>
+    <string name="printing_copy">Druckt %1$d von %2$d …</string>
+    <string name="not_found">Drucker nicht gefunden. Ist er eingeschaltet und die Fichero-App geschlossen?</string>
+    <string name="scan_failed">Bluetooth-Suche fehlgeschlagen (Fehler %1$s).</string>
+    <string name="connect_failed">Verbindung fehlgeschlagen.</string>
+    <string name="unsupported">Dieser Drucker wird nicht unterstützt.</string>
+    <string name="no_answer_restart">Der Drucker antwortet nicht. Bitte aus- und wieder einschalten.</string>
+    <string name="no_answer">Der Drucker antwortet nicht.</string>
+    <string name="connection_lost">Verbindung zum Drucker verloren.</string>
+    <string name="not_confirmed">Der Drucker hat den Druck nicht bestätigt.</string>
+    <string name="cover_open">Die Druckerklappe ist offen.</string>
+    <string name="no_labels">Keine Etiketten im Drucker.</string>
+    <string name="too_hot">Der Drucker ist zu heiß. Kurz abkühlen lassen.</string>
+    <string name="battery_empty">Der Akku des Druckers ist leer.</string>
+    <string name="printer_error">Der Drucker meldet einen Fehler.</string>
+</resources>

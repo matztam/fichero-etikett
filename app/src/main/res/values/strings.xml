@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name" translatable="false">Etikett</string>
+    <string name="hint">Enter text</string>
+    <string name="single_line">One line</string>
+    <string name="bold">Bold</string>
+    <string name="bold_short">B</string>
+    <string name="recent">Recently printed</string>
+    <string name="fewer">Fewer copies</string>
+    <string name="more">More copies</string>
+    <string name="print">Print</string>
+    <string name="length_mm">%1$d mm</string>
+    <string name="length_description">Label length %1$d millimetres</string>
+    <string name="too_long">The text is too long for this label.</string>
+    <string name="too_long_line">The text is too long for one line.</string>
+    <string name="printed">Printed.</string>
+    <string name="print_failed">Printing failed: %1$s</string>
+    <string name="permission_needed">The app cannot print without the “Nearby devices” permission. You can allow it in Android settings.</string>
+    <string name="bluetooth_off">Bluetooth is turned off.</string>
+    <string name="searching">Looking for the printer…</string>
+    <string name="connecting">Connecting…</string>
+    <string name="printing">Printing…</string>
+    <string name="printing_copy">Printing %1$d of %2$d…</string>
+    <string name="not_found">Printer not found. Is it turned on and the Fichero app closed?</string>
+    <string name="scan_failed">Bluetooth search failed (error %1$s).</string>
+    <string name="connect_failed">Could not connect to the printer.</string>
+    <string name="unsupported">This printer is not supported.</string>
+    <string name="no_answer_restart">The printer is not responding. Please turn it off and on again.</string>
+    <string name="no_answer">The printer is not responding.</string>
+    <string name="connection_lost">Connection to the printer lost.</string>
+    <string name="not_confirmed">The printer did not confirm the print.</string>
+    <string name="cover_open">The printer cover is open.</string>
+    <string name="no_labels">The printer is out of labels.</string>
+    <string name="too_hot">The printer is too hot. Let it cool down briefly.</string>
+    <string name="battery_empty">The printer battery is empty.</string>
+    <string name="printer_error">The printer reports an error.</string>
+</resources>

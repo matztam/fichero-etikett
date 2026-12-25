@@ -38,24 +38,24 @@ object Protocol {
         return out
     }
 
-    /** Problem reported by the status byte, or null if the printer can print. */
-    fun problem(status: Int): String? = when {
-        status and 0x02 != 0 -> "Die Druckerklappe ist offen."
-        status and 0x04 != 0 -> "Keine Etiketten im Drucker."
-        status and 0x50 != 0 -> "Der Drucker ist zu heiß. Kurz abkühlen lassen."
+    /** Problem reported by the status byte, as a string resource, or null if the printer can print. */
+    fun problem(status: Int): Int? = when {
+        status and 0x02 != 0 -> R.string.cover_open
+        status and 0x04 != 0 -> R.string.no_labels
+        status and 0x50 != 0 -> R.string.too_hot
         else -> null
     }
 
     /** Problem in an `FF nn` error reply, which uses other bits than the status byte. */
-    fun errorReply(reply: ByteArray): String? {
+    fun errorReply(reply: ByteArray): Int? {
         if (reply.size < 2 || reply[0] != 0xFF.toByte()) return null
         val bits = reply[1].toInt()
         return when {
-            bits and 0x01 != 0 -> "Der Drucker ist zu heiß. Kurz abkühlen lassen."
-            bits and 0x02 != 0 -> "Die Druckerklappe ist offen."
-            bits and 0x04 != 0 -> "Keine Etiketten im Drucker."
-            bits and 0x08 != 0 -> "Der Akku des Druckers ist leer."
-            else -> "Der Drucker meldet einen Fehler."
+            bits and 0x01 != 0 -> R.string.too_hot
+            bits and 0x02 != 0 -> R.string.cover_open
+            bits and 0x04 != 0 -> R.string.no_labels
+            bits and 0x08 != 0 -> R.string.battery_empty
+            else -> R.string.printer_error
         }
     }
 

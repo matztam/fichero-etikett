@@ -29,7 +29,7 @@
                 android:layout_marginTop="16dp"
                 android:background="@drawable/field"
                 android:gravity="top"
-                android:hint="Text eingeben"
+                android:hint="@string/hint"
                 android:inputType="textMultiLine|textCapSentences"
                 android:maxLines="4"
                 android:minLines="2"
@@ -59,7 +59,7 @@
                     android:background="@drawable/choice"
                     android:button="@null"
                     android:gravity="center"
-                    android:text="Einzeilig"
+                    android:text="@string/single_line"
                     android:textColor="@color/choice_text"
                     android:textSize="16sp" />
 
@@ -69,9 +69,9 @@
                     android:layout_height="match_parent"
                     android:background="@drawable/choice"
                     android:button="@null"
-                    android:contentDescription="Fett"
+                    android:contentDescription="@string/bold"
                     android:gravity="center"
-                    android:text="F"
+                    android:text="@string/bold_short"
                     android:textColor="@color/choice_text"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -82,7 +82,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:text="Zuletzt gedruckt"
+                android:text="@string/recent"
                 android:textColor="@color/muted"
                 android:textSize="14sp" />
 
@@ -117,7 +117,7 @@
             style="?android:attr/borderlessButtonStyle"
             android:layout_width="48dp"
             android:layout_height="56dp"
-            android:contentDescription="Weniger Kopien"
+            android:contentDescription="@string/fewer"
             android:text="−"
             android:textColor="@color/ink"
             android:textSize="24sp" />
@@ -135,7 +135,7 @@
             style="?android:attr/borderlessButtonStyle"
             android:layout_width="48dp"
             android:layout_height="56dp"
-            android:contentDescription="Mehr Kopien"
+            android:contentDescription="@string/more"
             android:text="+"
             android:textColor="@color/ink"
             android:textSize="24sp" />
@@ -148,7 +148,7 @@
             android:layout_weight="1"
             android:background="@drawable/print_button"
             android:stateListAnimator="@null"
-            android:text="Drucken"
+            android:text="@string/print"
             android:textAllCaps="false"
             android:textColor="@color/on_accent"
             android:textSize="18sp" />

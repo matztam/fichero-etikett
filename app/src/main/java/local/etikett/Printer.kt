@@ -16,7 +16,8 @@ import java.util.UUID
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
 
-class PrinterException(message: String) : Exception(message)
+/** Carries a message for the user as a string resource. */
+class PrinterException(val text: Int, vararg val args: Any) : Exception()
 
 /** Blocking BLE client. Call everything except [close] from one worker thread. */
 @SuppressLint("MissingPermission") // MainActivity asks before the first call
@@ -62,19 +63,20 @@ class Printer(private val context: Context) {
         }
     }
 
-    fun print(raster: ByteArray, copies: Int, progress: (String) -> Unit) {
+    fun print(raster: ByteArray, copies: Int, progress: (text: Int, args: Array<out Any>) -> Unit) {
         try {
             if (!connected) {
-                progress("Drucker wird gesucht …")
+                progress(R.string.searching, emptyArray())
                 val device = find()
-                progress("Verbinden …")
+                progress(R.string.connecting, emptyArray())
                 connect(device)
             }
             checkStatus()
             command(Protocol.DENSITY_MEDIUM)
             Thread.sleep(100)
             for (copy in 1..copies) {
-                progress(if (copies > 1) "Druckt $copy von $copies …" else "Druckt …")
+                if (copies > 1) progress(R.string.printing_copy, arrayOf(copy, copies))
+                else progress(R.string.printing, emptyArray())
                 command(Protocol.PAPER_GAP)
                 write(Protocol.WAKE); Thread.sleep(50)
                 write(Protocol.ENABLE); Thread.sleep(50)
@@ -99,7 +101,7 @@ class Printer(private val context: Context) {
 
     private fun find(): BluetoothDevice {
         val scanner = context.getSystemService(BluetoothManager::class.java).adapter?.bluetoothLeScanner
-            ?: throw PrinterException("Bluetooth ist ausgeschaltet.")
+            ?: throw PrinterException(R.string.bluetooth_off)
         val found = LinkedBlockingQueue<Any>()
         val scan = object : ScanCallback() {
             override fun onScanResult(type: Int, result: ScanResult) {
@@ -117,8 +119,8 @@ class Printer(private val context: Context) {
         }
         return when (result) {
             is BluetoothDevice -> result
-            null -> throw PrinterException("Drucker nicht gefunden. Ist er eingeschaltet und die Fichero-App geschlossen?")
-            else -> throw PrinterException("Bluetooth-Suche fehlgeschlagen (Fehler $result).")
+            null -> throw PrinterException(R.string.not_found)
+            else -> throw PrinterException(R.string.scan_failed, result)
         }
     }
 
@@ -128,20 +130,20 @@ class Printer(private val context: Context) {
         mtu = 23
         events.clear()
         val g = device.connectGatt(context, false, callback, BluetoothDevice.TRANSPORT_LE)
-            ?: throw PrinterException("Verbindung fehlgeschlagen.")
+            ?: throw PrinterException(R.string.connect_failed)
         gatt = g
         await("connect", 15)
         if (g.requestMtu(247)) await("mtu", 5)
         begin(g.discoverServices()); await("services", 10)
         val notify = characteristic(NOTIFY)
         begin(g.setCharacteristicNotification(notify, true))
-        val cccd = notify.getDescriptor(CCCD) ?: throw PrinterException("Dieser Drucker wird nicht unterstützt.")
+        val cccd = notify.getDescriptor(CCCD) ?: throw PrinterException(R.string.unsupported)
         cccd.value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
         begin(g.writeDescriptor(cccd)); await("notify", 5)
     }
 
     private fun characteristic(id: UUID) = gatt?.getService(SERVICE)?.getCharacteristic(id)
-        ?: throw PrinterException("Dieser Drucker wird nicht unterstützt.")
+        ?: throw PrinterException(R.string.unsupported)
 
     private fun write(data: ByteArray) {
         val c = characteristic(WRITE)
@@ -167,7 +169,7 @@ class Printer(private val context: Context) {
         replies.clear()
         write(Protocol.STATUS)
         val reply = replies.poll(3, TimeUnit.SECONDS)?.takeIf { it.isNotEmpty() }
-            ?: throw PrinterException("Der Drucker antwortet nicht. Bitte aus- und wieder einschalten.")
+            ?: throw PrinterException(R.string.no_answer_restart)
         (Protocol.errorReply(reply) ?: Protocol.problem(reply.last().toInt()))
             ?.let { throw PrinterException(it) }
     }
@@ -175,26 +177,26 @@ class Printer(private val context: Context) {
     private fun awaitDone() {
         val end = System.nanoTime() + TimeUnit.SECONDS.toNanos(30)
         while (System.nanoTime() < end) {
-            if (!connected) throw PrinterException("Verbindung zum Drucker verloren.")
+            if (!connected) throw PrinterException(R.string.connection_lost)
             val reply = replies.poll(500, TimeUnit.MILLISECONDS) ?: continue
             if (Protocol.isDone(reply)) return
             Protocol.errorReply(reply)?.let { throw PrinterException(it) }
         }
-        throw PrinterException("Der Drucker hat den Druck nicht bestätigt.")
+        throw PrinterException(R.string.not_confirmed)
     }
 
     private fun begin(started: Boolean) {
-        if (!started) throw PrinterException("Verbindung zum Drucker verloren.")
+        if (!started) throw PrinterException(R.string.connection_lost)
     }
 
     private fun await(step: String, seconds: Long) {
         val end = System.nanoTime() + TimeUnit.SECONDS.toNanos(seconds)
         while (true) {
             when (val e = events.poll(end - System.nanoTime(), TimeUnit.NANOSECONDS)) {
-                null -> throw PrinterException("Der Drucker antwortet nicht.")
-                is Disconnected -> throw PrinterException("Verbindung zum Drucker verloren.")
+                null -> throw PrinterException(R.string.no_answer)
+                is Disconnected -> throw PrinterException(R.string.connection_lost)
                 is Finished -> if (e.step == step) {
-                    if (!e.ok) throw PrinterException("Verbindung fehlgeschlagen.")
+                    if (!e.ok) throw PrinterException(R.string.connect_failed)
                     return
                 }
             }
