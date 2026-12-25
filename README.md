@@ -38,3 +38,8 @@ GitHub Actions builds and signs the APK and creates the release.
 The protocol description comes from [0xMH/fichero-printer](https://github.com/0xMH/fichero-printer).
 
 Unofficial project, not affiliated with Fichero, Action or the printer's manufacturer.
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): you may use, change and share this
+project for any noncommercial purpose. Commercial use is not permitted.
